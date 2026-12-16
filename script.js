@@ -1,241 +1,172 @@
-// Photos Frame Animation Configuration
-const FRAME_COUNT = 300;
-const FOLDER_PATH = 'Photos';
-const LERP_FACTOR = 0.09;
-
-// DOM Elements
-const canvas = document.getElementById('animationCanvas');
-const ctx = canvas.getContext('2d');
-const frameCounterEl = document.getElementById('frameCounter');
-const progressPercentEl = document.getElementById('progressPercent');
-const progressBarFillEl = document.getElementById('progressBarFill');
-const fpsCounterEl = document.getElementById('fpsCounter');
-const loadTextEl = document.getElementById('loadText');
-const loadingBadgeEl = document.getElementById('loadingBadge');
-const spinnerEl = document.getElementById('spinner');
-const autoPlayBtn = document.getElementById('autoPlayBtn');
-const playIcon = document.getElementById('playIcon');
-const pauseIcon = document.getElementById('pauseIcon');
-
-const heroHeadlineEl = document.getElementById('heroHeadline');
-const heroSubheadlineEl = document.getElementById('heroSubheadline');
-const heroCta1El = document.getElementById('heroCta1');
-const heroCta2El = document.getElementById('heroCta2');
-
-// State Variables
-const images = [];
-const imageStatus = new Array(FRAME_COUNT).fill(false);
-let loadedCount = 0;
-let currentFrame = 0;
-let targetFrame = 0;
-let animationFrameId = null;
-let isAutoPlaying = false;
-let autoPlaySpeed = 0.4;
-let lastFrameTime = performance.now();
-let frameCountForFps = 0;
-let fps = 60;
-
-function getFrameFilename(index) {
-  const paddedIndex = String(index + 1).padStart(3, '0');
-  return `${FOLDER_PATH}/ezgif-frame-${paddedIndex}.jpg`;
+const menu = document.querySelector('#menu');
+const nav = document.querySelector('#nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
 }
-
-// Preload Images
-function preloadImages() {
-  for (let i = 0; i < FRAME_COUNT; i++) {
-    const img = new Image();
-    img.src = getFrameFilename(i);
-
-    img.onload = () => {
-      imageStatus[i] = true;
-      loadedCount++;
-      updateLoadingProgress();
-      
-      if (i === 0 && !images[0].rendered) {
-        images[0].rendered = true;
-        renderFrame(0);
-      }
-    };
-
-    img.onerror = () => {
-      console.warn(`Failed loading frame ${i + 1}`);
-    };
-
-    images.push(img);
+menu.addEventListener('click', () => {
+  const opening = !nav.classList.contains('open');
+  setMenu(opening);
+  if (opening) nav.querySelector('a').focus({preventScroll: true});
+});
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
   }
-}
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('header')) setMenu(false);
+});
 
-function updateLoadingProgress() {
-  const percent = Math.floor((loadedCount / FRAME_COUNT) * 100);
-  if (loadTextEl) loadTextEl.textContent = `Loaded ${percent}%`;
-
-  if (loadedCount >= FRAME_COUNT) {
-    if (loadTextEl) loadTextEl.textContent = `300 / 300 Frames Ready`;
-    if (spinnerEl) spinnerEl.classList.add('hidden');
-    if (loadingBadgeEl) loadingBadgeEl.classList.add('complete');
-  }
-}
-
-function resizeCanvas() {
-  const dpr = window.devicePixelRatio || 1;
-  canvas.width = window.innerWidth * dpr;
-  canvas.height = window.innerHeight * dpr;
-  renderFrame(Math.round(currentFrame));
-}
-
-function renderFrame(index) {
-  const validIndex = Math.min(Math.max(0, index), FRAME_COUNT - 1);
-  const img = images[validIndex];
-
-  if (!img || !img.complete || img.naturalWidth === 0) {
-    let fallbackIndex = validIndex;
-    for (let offset = 1; offset < 20; offset++) {
-      if (validIndex - offset >= 0 && imageStatus[validIndex - offset]) {
-        fallbackIndex = validIndex - offset;
-        break;
-      }
-      if (validIndex + offset < FRAME_COUNT && imageStatus[validIndex + offset]) {
-        fallbackIndex = validIndex + offset;
-        break;
-      }
-    }
-    if (images[fallbackIndex] && images[fallbackIndex].complete) {
-      drawImageToCanvas(images[fallbackIndex]);
-    }
-    return;
-  }
-
-  drawImageToCanvas(img);
-}
-
-function drawImageToCanvas(img) {
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-  const canvasWidth = canvas.width;
-  const canvasHeight = canvas.height;
-  const imgWidth = img.naturalWidth;
-  const imgHeight = img.naturalHeight;
-
-  if (!imgWidth || !imgHeight) return;
-
-  const imgRatio = imgWidth / imgHeight;
-  const canvasRatio = canvasWidth / canvasHeight;
-
-  let renderWidth, renderHeight, offsetX, offsetY;
-
-  // Background cover mode so the animation fills the viewport completely
-  if (canvasRatio > imgRatio) {
-    renderWidth = canvasWidth;
-    renderHeight = canvasWidth / imgRatio;
-    offsetX = 0;
-    offsetY = (canvasHeight - renderHeight) / 2;
-  } else {
-    renderHeight = canvasHeight;
-    renderWidth = canvasHeight * imgRatio;
-    offsetX = (canvasWidth - renderWidth) / 2;
-    offsetY = 0;
-  }
-
-  ctx.fillStyle = '#060608';
-  ctx.fillRect(0, 0, canvasWidth, canvasHeight);
-  ctx.drawImage(img, offsetX, offsetY, renderWidth, renderHeight);
-}
-
-function updateTargetFrameFromScroll() {
-  const scrollTop = window.scrollY || document.documentElement.scrollTop;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  
-  if (maxScroll <= 0) return;
-
-  const scrollFraction = Math.min(Math.max(0, scrollTop / maxScroll), 1);
-  targetFrame = scrollFraction * (FRAME_COUNT - 1);
-
-  const progressPercent = Math.round(scrollFraction * 100);
-  progressPercentEl.textContent = `${progressPercent}%`;
-  progressBarFillEl.style.width = `${scrollFraction * 100}%`;
-}
-
-function animate(now) {
-  if (isAutoPlaying) {
-    targetFrame += autoPlaySpeed;
-    if (targetFrame >= FRAME_COUNT - 1) {
-      targetFrame = 0;
-    }
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    window.scrollTo({
-      top: (targetFrame / (FRAME_COUNT - 1)) * maxScroll,
-      behavior: 'instant'
-    });
-  }
-
-  const diff = targetFrame - currentFrame;
-  if (Math.abs(diff) > 0.001) {
-    currentFrame += diff * LERP_FACTOR;
-  } else {
-    currentFrame = targetFrame;
-  }
-
-  const frameIndexToRender = Math.round(currentFrame);
-  renderFrame(frameIndexToRender);
-
-  const displayFrame = String(frameIndexToRender + 1).padStart(3, '0');
-  frameCounterEl.textContent = `${displayFrame} / 300`;
-
-  frameCountForFps++;
-  if (now - lastFrameTime >= 1000) {
-    fps = Math.round((frameCountForFps * 1000) / (now - lastFrameTime));
-    fpsCounterEl.textContent = fps;
-    frameCountForFps = 0;
-    lastFrameTime = now;
-  }
-
-  animationFrameId = requestAnimationFrame(animate);
-}
-
-// Event Listeners
-window.addEventListener('scroll', () => {
-  if (!isAutoPlaying) {
-    updateTargetFrameFromScroll();
-  }
-}, { passive: true });
-
-window.addEventListener('resize', resizeCanvas);
-
-if (autoPlayBtn) {
-  autoPlayBtn.addEventListener('click', () => {
-    isAutoPlaying = !isAutoPlaying;
-    if (isAutoPlaying) {
-      if (playIcon) playIcon.classList.add('hidden');
-      if (pauseIcon) pauseIcon.classList.remove('hidden');
-      autoPlayBtn.style.color = '#10b981';
-    } else {
-      if (playIcon) playIcon.classList.remove('hidden');
-      if (pauseIcon) pauseIcon.classList.add('hidden');
-      autoPlayBtn.style.color = '';
-    }
+const filters = document.querySelectorAll('.filters button');
+const projects = document.querySelectorAll('.project');
+function filterProjects(active) {
+  const category = active.textContent;
+  filters.forEach(button => button.setAttribute('aria-pressed', String(button === active)));
+  let count = 0;
+  projects.forEach(project => {
+    project.hidden = category !== 'All' && !project.dataset.category.split(' ').includes(category);
+    if (!project.hidden) count++;
   });
+  document.querySelector('#results').textContent = count + (count === 1 ? ' project' : ' projects') + ' shown';
 }
+filters.forEach(button => button.addEventListener('click', () => filterProjects(button)));
+window.addEventListener('hashchange', () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (target?.matches('.project[hidden]')) {
+    filterProjects(filters[0]);
+    target.scrollIntoView();
+  }
+});
 
-const scrollTopBtn = document.getElementById('scrollTopBtn');
-if (scrollTopBtn) {
-  scrollTopBtn.addEventListener('click', () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
+const slider = document.querySelector('.compare input');
+function compare() {
+  slider.parentElement.style.setProperty('--cut', slider.value + '%');
+}
+slider.addEventListener('input', compare);
+compare();
+
+const puzzle = document.querySelector('.puzzle');
+const choices = puzzle.querySelectorAll('button');
+choices.forEach(choice => choice.addEventListener('click', () => {
+  choices.forEach(button => button.setAttribute('aria-pressed', String(choice === button)));
+  puzzle.querySelector('p').textContent = choice.textContent === '48'
+    ? 'Correct! Each number doubles.' : 'Try again. Look at the ratio.';
+}));
+
+const dialog = document.querySelector('dialog');
+const content = document.querySelector('#study-content');
+projects.forEach(project => {
+  project.querySelector('.study').addEventListener('click', () => {
+    document.querySelector('#study-title').textContent = project.querySelector('h3').textContent;
+    const links = project.querySelector('.links').cloneNode(true);
+    links.querySelector('button').remove();
+    content.replaceChildren(project.querySelector('template').content.cloneNode(true),
+      project.querySelector('.tags').cloneNode(true));
+    if (links.children.length) content.append(links);
+    dialog.showModal();
+    dialog.scrollTop = 0;
   });
-}
+});
+dialog.addEventListener('click', event => {
+  if (event.target !== dialog) return;
+  const {left, right, top, bottom} = dialog.getBoundingClientRect();
+  if (event.clientX < left || event.clientX > right || event.clientY < top || event.clientY > bottom) dialog.close();
+});
 
-function init() {
-  resizeCanvas();
-  preloadImages();
-  updateTargetFrameFromScroll();
-  requestAnimationFrame(animate);
-}
+const copy = document.querySelector('#copy');
+let copyTimer;
+copy.addEventListener('click', async () => {
+  const label = copy.querySelector('span');
+  const address = copy.previousElementSibling;
+  try {
+    await navigator.clipboard.writeText(address.textContent.trim());
+    label.textContent = 'Email copied';
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(address);
+    label.textContent = 'Email selected';
+  }
+  clearTimeout(copyTimer);
+  copyTimer = setTimeout(() => { label.textContent = 'Copy email'; }, 2500);
+});
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
-}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const hero = document.querySelector('#hero');
+const backdrop = document.querySelector('.backdrop');
+const stage = document.querySelector('.stage');
+const portrait = document.querySelector('#portrait');
+const still = portrait.getAttribute('src');
+const topLink = document.querySelector('.top');
+const navigation = [...nav.querySelectorAll('a')].map(link => ({
+  link, section: document.querySelector(link.hash)
+}));
 
+// Load frames on demand. Fast jumps skip intermediate requests.
+const frameCount = 300;
+let wanted = still;
+let loading = false;
+function paintPortrait() {
+  if (loading || portrait.getAttribute('src') === wanted) return;
+  const next = new Image();
+  const url = wanted;
+  loading = true;
+  next.onload = () => {
+    loading = false;
+    portrait.src = wanted === still ? still : url;
+    if (wanted !== url) paintPortrait();
+  };
+  next.onerror = () => { loading = false; };
+  next.src = url;
+}
+function updatePage() {
+  scheduled = false;
+  const scroll = Math.max(0, window.scrollY);
+  const range = Math.max(1, document.documentElement.scrollHeight - document.documentElement.clientHeight);
+  const progress = Math.min(1, scroll / range);
+  const frame = 1 + Math.round(progress * (frameCount - 1));
+  wanted = reducedMotion.matches || navigator.connection?.saveData
+    ? still : 'Photos/ezgif-frame-' + String(frame).padStart(3, '0') + '.jpg';
+  paintPortrait();
+
+  // Only the move from the hero into the background uses hero-relative progress.
+  const exit = Math.min(1, scroll / hero.offsetHeight);
+  const blend = reducedMotion.matches ? Number(exit > .4) : exit * exit * (3 - 2 * exit);
+  const height = stage.offsetHeight;
+  const available = backdrop.clientHeight;
+  const scale = Math.min(2.4, available / height);
+  stage.style.setProperty('--blend', blend);
+  stage.style.setProperty('--drop', (available - height) / 2 * blend + 'px');
+  stage.style.setProperty('--zoom', 1 + (scale - 1) * blend);
+  topLink.hidden = scroll < window.innerHeight || scroll >= range - 100;
+  const active = navigation.filter(item => item.section.getBoundingClientRect().top <= 130).pop();
+  if (active && !active.link.hasAttribute('aria-current')) {
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    active.link.setAttribute('aria-current', 'location');
+  }
+}
+let scheduled = false;
+function scheduleUpdate() {
+  if (scheduled) return;
+  scheduled = true;
+  requestAnimationFrame(updatePage);
+}
+window.addEventListener('scroll', scheduleUpdate, {passive:true});
+window.addEventListener('resize', scheduleUpdate);
+// Filtering projects and expanding coursework both change the scroll range.
+new ResizeObserver(scheduleUpdate).observe(document.body);
+reducedMotion.addEventListener('change', scheduleUpdate);
+updatePage();
+
+const reveals = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('reveal');
+    reveals.unobserve(entry.target);
+  }
+});
+document.querySelectorAll('.project, .split, .service-grid').forEach(item => reveals.observe(item));

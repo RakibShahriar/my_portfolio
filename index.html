@@ -1,723 +1,438 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rakib Shahriar | Software Engineer & Full-Stack Developer</title>
-  <meta name="description" content="Official Engineering Portfolio of Rakib Shahriar — Software Engineer & Computer Science Senior at BRAC University specializing in React Native, Next.js, Geospatial Web Platforms, E-Commerce, MERN/PERN stacks, and Embedded Robotics.">
-  <meta name="keywords" content="Rakib Shahriar, Software Engineer, Full Stack Developer, React Native, Next.js, GIS, Leaflet, BhumiOffice, Amazon Clone, E-Commerce, MERN, PERN, BRAC University, Robotics">
-  <meta name="author" content="Rakib Shahriar">
-  
-  <!-- Open Graph / Social Media Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Rakib Shahriar | Software Engineer & Full-Stack Developer">
-  <meta property="og:description" content="Computer Science Senior at BRAC University & Software Engineer specializing in Geospatial Web Apps, E-Commerce Platforms, MERN/PERN stacks, Next.js, React Native, and embedded robotics.">
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rakib Shahriar | Software Architect &amp; Full-Stack Engineer</title>
+  <meta name="description" content="Explore Rakib Shahriar’s web platforms, mobile apps, generative AI tools and robotics work. Based in Dhaka, Bangladesh.">
+  <meta property="og:title" content="Rakib Shahriar | Software Architect &amp; Full-Stack Engineer">
+  <meta property="og:description" content="Web, mobile, AI and robotics projects by Rakib Shahriar.">
+  <meta property="og:image" content="https://www.rakibshahriar.com/Photos/ezgif-frame-001.jpg">
+  <meta name="theme-color" content="#080b12">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
-  <!-- Fixed Viewport Animation Canvas (Background Frame Sequence) -->
-  <div class="canvas-wrapper">
-    <canvas id="animationCanvas"></canvas>
-    <div class="canvas-vignette"></div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M3 12h17m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 22v-4c-4 1.3-4-2-6-2.5M15 22v-3.5c0-1-.2-1.8-.8-2.4 3.5-.4 6.8-1.6 6.8-7 0-1.5-.5-2.7-1.4-3.6.2-.5.6-1.8-.2-3.6 0 0-1.2-.4-4.1 1.5a14 14 0 0 0-6.6 0C5.8 1.5 4.6 2 4.6 2c-.8 1.8-.4 3.1-.2 3.6A5.1 5.1 0 0 0 3 9.1c0 5.4 3.3 6.6 6.8 7-.6.6-.8 1.4-.8 2.4"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM7 10v7m0-10v.1M11 17v-7m0 3a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s8-8 8-13a8 8 0 0 0-16 0c0 5 8 13 8 13Zm0-10a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 18h2"/></symbol>
+    <symbol id="i-ai" viewBox="0 0 24 24"><path d="M10 3Q10 12 2 13q8 1 8 9 1-8 9-9-8-1-9-10ZM19 2v6m-3-3h6"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><path d="M2 3h3l3 13h11l3-9H6M10 20a1 1 0 1 0 0 .1M18 20a1 1 0 1 0 0 .1"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3V5Zm7-3v17m6-14v17"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h13v13H8zM4 16H3V3h13v1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <a href="#projects" class="skip">Skip to projects</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#hero"><img src="assets/mark.svg" width="43" height="32" alt="">Rakib Shahriar</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#hero" aria-current="location">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#services">Services</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="btn hire" href="#contact">Hire me <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Toggle navigation"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+  </header>
+  <div class="backdrop" aria-hidden="true">
+    <div class="wrap stage">
+      <div class="portrait"><img id="portrait" src="Photos/ezgif-frame-001.jpg" alt="" width="1280" height="720" fetchpriority="high"></div>
+    </div>
   </div>
-
-  <!-- Navigation Bar -->
-  <nav class="navbar">
-    <div class="nav-brand">
-      <span class="pulse-dot"></span>
-      <span class="brand-name">RAKIB SHAHRIAR <span class="brand-sub">// SOFTWARE ENGINEER</span></span>
-    </div>
-    <div class="nav-links">
-      <a href="#hero" class="nav-item">Overview</a>
-      <a href="#about" class="nav-item">About</a>
-      <a href="#certifications" class="nav-item">Certifications</a>
-      <a href="#skills" class="nav-item">Skills</a>
-      <a href="#projects" class="nav-item">Projects</a>
-      <a href="#experience" class="nav-item">Experience</a>
-      <a href="#contact" class="nav-item">Contact</a>
-    </div>
-  </nav>
-
-  <!-- Main Scroll Container with Portfolio Sections -->
-  <main class="scroll-content">
-    
-    <!-- Hero Section -->
-    <section class="section hero-section" id="hero">
-      <div class="container">
-        
-        <div class="hero-card glass-card">
-          <!-- Status Badge -->
-          <div class="status-badge-wrapper">
-            <div class="status-badge" id="statusBadge">
-              <span class="status-indicator"></span>
-              <span>Open for Full-Stack, Mobile & Software Engineering Roles</span>
-            </div>
+  <main>
+    <section id="hero">
+      <div class="wrap intro">
+        <div class="intro-copy">
+          <p class="availability">Available for work</p>
+          <h1>Rakib Shahriar<span>.</span></h1>
+          <p class="role">Software Architect &amp; Full-Stack Engineer</p>
+          <p class="lead">I build web platforms, mobile apps and AI tools for learning, commerce and creative work.</p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">Explore my work <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <a class="btn" href="assets/Rakib-Shahriar-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg> Download CV</a>
           </div>
-
-          <h1 class="hero-headline" id="heroHeadline">
-            Building Scalable Web Systems, Mobile Apps & Embedded Robotics
-          </h1>
-
-          <p class="hero-subheadline" id="heroSubheadline">
-            Computer Science senior at BRAC University & Research Assistant at Daffodil International University specializing in Full-Stack Web, React Native, GIS systems, and Vision-Language Models (VLMs).
-          </p>
-
-          <div class="hero-ctas">
-            <a href="#projects" class="btn btn-primary" id="heroCta1">
-              <span>View Projects</span>
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-            </a>
-            <a href="#contact" class="btn btn-secondary" id="heroCta2">
-              <span>Get In Touch</span>
-            </a>
-          </div>
-
-          <!-- Hero Tech Stack Quick Pills -->
-          <div class="hero-pills">
-            <span class="tech-pill">React Native & Expo</span>
-            <span class="tech-pill">Next.js & React.js</span>
-            <span class="tech-pill">Vision-Language Models (VLMs)</span>
-            <span class="tech-pill">MERN / PERN Stack</span>
-            <span class="tech-pill">Prisma & PostgreSQL</span>
-            <span class="tech-pill">Python & Data Analysis</span>
-            <span class="tech-pill">Embedded C++ & Arduino</span>
+          <div class="socials">
+            <a href="https://github.com/RakibShahriar" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            <a href="https://www.linkedin.com/in/rakib-shahriar-7b8b96287/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+            <a href="mailto:rakibshahriar04@gmail.com" aria-label="Email Rakib"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Dhaka, Bangladesh</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Me Section -->
-    <section class="section about-section" id="about">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-badge">BIOGRAPHY & BACKGROUND</div>
-          <h2 class="section-title">About Me</h2>
-          <p class="section-intro">
-            Computer Science senior at BRAC University & Research Assistant at Daffodil International University specializing in Full-Stack Web, Mobile Apps, and Vision-Language Models (VLMs).
-          </p>
+    <section id="projects" class="wrap block">
+      <div class="work-heading">
+        <div><p class="label">Portfolio</p><h2>Featured projects</h2></div>
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button aria-pressed="true">All</button>
+          <button aria-pressed="false">Web</button>
+          <button aria-pressed="false">Mobile</button>
+          <button aria-pressed="false">AI</button>
+          <button aria-pressed="false">Robotics</button>
         </div>
-
-        <div class="about-card glass-card">
-          <!-- Main Body Copy -->
-          <div class="about-body">
-            <p>
-              I am a <strong>Computer Science senior at BRAC University</strong> and <strong>Research Assistant at Daffodil International University</strong> with a robust track record in <strong>Full-Stack Web, Mobile Application Engineering</strong>, and <strong>AI research focusing on Vision-Language Models (VLMs)</strong>. Currently working as a <strong>React Native Developer at Goldlining Solutions</strong>, I architect high-performance Android mobile apps deployed on the Google Play Store.
-            </p>
-            <p>
-              My technical expertise spans across the <strong>MERN/PERN tech stacks, Next.js, React 18, Leaflet/GIS, and Prisma ORM</strong>, alongside cross-platform mobile development with <strong>React Native and Expo</strong>. I bring proven experience delivering production applications, building complex GIS mathematical calculation engines, optimizing relational databases, and architecting secure API pipelines.
-            </p>
-            <p>
-              As the <strong>Assistant Director of the BRAC University Robotics Club</strong>, I direct team strategies for national competitions and develop embedded firmware for autonomous marine robotics projects—including sensor arrays and control logic for underwater submarines (Duburi) and surface water vehicles (Nabik).
-            </p>
-          </div>
-
-          <div class="divider"></div>
-
-          <!-- Core Competencies -->
-          <div class="strengths-wrapper">
-            <h3 class="subsection-title">Core Competencies</h3>
-            <div class="strengths-grid">
-              <div class="strength-card">
-                <div class="strength-icon">📱</div>
-                <div class="strength-content">
-                  <h4>Full-Stack & Mobile Development</h4>
-                  <p>Architecting production web apps with Next.js/Prisma and cross-platform mobile applications using React Native & Expo for Play Store deployment.</p>
-                </div>
-              </div>
-
-              <div class="strength-card">
-                <div class="strength-icon">🧠</div>
-                <div class="strength-content">
-                  <h4>AI Research & Vision-Language Models</h4>
-                  <p>Conducting active research on Vision-Language Models (VLMs), adaptive multimodal anticipatory planning, and state evaluation in dynamic environments.</p>
-                </div>
-              </div>
-
-              <div class="strength-card">
-                <div class="strength-icon">🗺️</div>
-                <div class="strength-content">
-                  <h4>GIS Engines & Database Optimization</h4>
-                  <p>Building complex GIS mathematical calculation engines, optimizing PostgreSQL/MongoDB relational schemas, and architecting secure API pipelines.</p>
-                </div>
-              </div>
-
-              <div class="strength-card">
-                <div class="strength-icon">⚓</div>
-                <div class="strength-content">
-                  <h4>Embedded Firmware & Robotics</h4>
-                  <p>Programming microcontroller firmware in C++, calibrating sensor arrays & actuators, and developing autonomous marine robotics (Duburi submarine & Nabik surface vehicle).</p>
-                </div>
-              </div>
+      </div>
+      <p id="results" class="sr-only" role="status"></p>
+      <div class="gallery">
+        <article class="project" id="gls-ai-studio" data-category="AI Web">
+          <div class="art">
+            <div class="compare">
+              <img src="Photos/gls-after.jpg" alt="AI studio shot of a teal bottle with bronze backlighting">
+              <div class="original"><img src="Photos/gls-before.jpg" alt="Original teal bottle on white"></div>
+              <span class="before">Before</span><span class="after">After</span>
+              <span class="grip"><svg class="icon" aria-hidden="true"><use href="#i-move"/></svg></span>
+              <input type="range" min="0" max="100" value="50" aria-label="Percentage of original photo visible">
             </div>
           </div>
-        </div>
+          <div class="info">
+            <h3>GLS AI Studio</h3>
+            <p>Turn one product photo into three branded ads for Instagram, Facebook and TikTok.</p>
+            <div class="tags"><span>Node.js</span><span>FLUX.2</span><span>Llama 4 Scout</span><span>Canvas</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for GLS AI Studio">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://github.com/RakibShahriar/gls-ai-studio" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+          <template>
+
+            <h4>Project overview</h4><p>Small shops often have one product photo and several feeds to fill. I built an editor that lets them compare three scenes, apply their own colors and logo, and write captions for each platform.</p>
+            <h4>My contribution</h4><p>Cloudflare Workers AI runs FLUX.2 for photography and Llama 4 Scout for visual checks. The editor keeps captions separate from images, so regenerating a scene preserves the copy. Sharp and Canvas prepare square, portrait and vertical exports.</p>
+          </template>
+        </article>
+
+        <article class="project" id="tadris" data-category="Mobile">
+          <div class="art">
+            <div class="learning" role="img" aria-label="Tadris interface concept with chemistry lessons and an offline practice question">
+              <div class="phone practice"><b>Practice</b><small>Question 01 / 10</small><strong>Which particle has a negative charge?</strong><span>Proton</span><span class="chosen">Electron &nbsp; ✓</span><span>Neutron</span></div>
+              <div class="phone lessons"><b>◈ &nbsp;Tadris</b><div class="course"><small>O LEVEL</small><strong>Chemistry</strong><small>12 chapters</small><i>⚛</i></div><b>Study topics</b><span>01 &nbsp; States of matter</span><span>02 &nbsp; Atomic structure</span><span>03 &nbsp; Chemical bonding</span></div>
+              <small class="mock">UI concept</small>
+            </div>
+          </div>
+          <div class="info">
+            <h3>Tadris</h3>
+            <p>Cambridge O Level Chemistry lessons and practice exams that students can use offline.</p>
+            <div class="tags"><span>Flutter</span><span>Dart</span><span>Riverpod</span><span>Drift</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for Tadris">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+
+            </div>
+          </div>
+          <template>
+
+            <h4>Project overview</h4><p>Students can start practicing on the first launch without internet access. I organized 12 chapters around revision notes, video lessons and practice questions, with recommendations based on study history.</p>
+            <h4>My contribution</h4><p>Drift saves progress, bookmarks and queued uploads in a single SQLite transaction. Dio retries sync requests to the Express and PostgreSQL backend. Students can also sync manually. Flutter tests cover exam recovery, storage, sessions and the student interface.</p>
+          </template>
+        </article>
+
+        <article class="project" id="iq-tester" data-category="Web">
+          <div class="art">
+            <div class="puzzle">
+              <div><small>Sample question</small><b>What comes next?</b><strong>3 &nbsp; 6 &nbsp; 12 &nbsp; 24 &nbsp; <em>?</em></strong>
+              <div class="choices"><button>30</button><button>36</button><button>48</button><button>54</button></div>
+              <p aria-live="polite">Choose an answer</p></div>
+            </div>
+          </div>
+          <div class="info">
+            <h3>IQ Tester</h3>
+            <p>A full-stack cognitive assessment platform with five timed sections, personalized reports and an admin dashboard.</p>
+            <div class="tags"><span>Next.js</span><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>Drizzle ORM</span><span>Tailwind CSS</span><span>Vercel</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for IQ Tester">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://iq-tester-shah-it.vercel.app/" target="_blank" rel="noopener">Try IQ Tester <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          <template>
+            <img loading="lazy" src="assets/iq.jpg" alt="IQ Tester start screen and test sections">
+            <h4>Assessment and personalized reports</h4>
+            <p>I built five timed sections covering pattern recognition, numerical reasoning, verbal ability, spatial reasoning and memory. Each participant gets a report with interactive charts, score distributions and an analysis of their cognitive strengths.</p>
+            <h4>Scoring and calibration</h4>
+            <p>I implemented server-side scoring with the three-parameter logistic model of item response theory (3PL IRT) to estimate cognitive ability and calculate 95% confidence intervals. I also built a database-driven system for calibrating questions.</p>
+            <h4>Visitor tracking and administration</h4>
+            <p>I implemented server-side visitor tracking so administrators can monitor traffic, engagement, assessment sessions and participant activity in one dashboard. They can manage participants, review results for individual questions and export data as CSV files.</p>
+            <h4>Security and automated testing</h4>
+            <p>I secured the dashboard with two-factor authentication and added session management, rate limiting and server-side answer protection. I automated unit tests with Vitest and end-to-end tests with Playwright.</p>
+          </template>
+        </article>
+
+        <article class="project" id="bhumioffice" data-category="Web">
+          <div class="art">
+            <div class="browser"><img src="assets/bhumi.jpg" loading="lazy" alt="BhumiOffice interface"></div>
+          </div>
+          <div class="info">
+            <h3>BhumiOffice</h3>
+            <p>Draw a boundary on satellite imagery and see the land area in Bangladeshi units.</p>
+            <div class="tags"><span>React</span><span>Vite</span><span>Leaflet</span><span>GIS</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for BhumiOffice">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://bhumi-office.vercel.app/measure" target="_blank" rel="noopener">Try the map <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          <template>
+
+            <h4>Project overview</h4><p>Landowners can mark a plot on the map, adjust its boundaries and compare approximate areas in decimal, katha, bigha, acres and square feet. The tool also offers Bengali guides and a searchable question library.</p>
+            <h4>My contribution</h4><p>I paired Leaflet with Esri World Imagery and calculated polygon areas on the Earth’s surface. Debounced search and pagination keep the 1,499-entry library easy to browse. Measurements are estimates for planning.</p>
+          </template>
+        </article>
+
+        <article class="project" id="soa" data-category="Web">
+          <div class="art">
+            <div class="browser"><img src="assets/store.jpg" loading="lazy" alt="SOA E-Commerce interface"></div>
+          </div>
+          <div class="info">
+            <h3>SOA E-Commerce</h3>
+            <p>A storefront for shoppers and a seller dashboard for managing products, stock and orders.</p>
+            <div class="tags"><span>React</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for SOA E-Commerce">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://ecommerce-amazon-one.vercel.app/" target="_blank" rel="noopener">Visit store <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a href="https://github.com/RakibShahriar/Ecommerce_amazon" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+          <template>
+
+            <h4>Project overview</h4><p>Shoppers can narrow down the catalog by price, ratings, category and delivery options, save products for later and move through a multi-step checkout.</p>
+            <h4>My contribution</h4><p>I built product galleries, cart updates and an order tracking view. The seller dashboard brings catalog edits, low-stock alerts and fulfillment into one place.</p>
+          </template>
+        </article>
+
+        <article class="project" id="needsponsor" data-category="Web">
+          <div class="art">
+            <div class="browser"><img src="assets/sponsor.jpg" loading="lazy" alt="NeedSponsor interface"></div>
+          </div>
+          <div class="info">
+            <h3>NeedSponsor</h3>
+            <p>A place for university clubs to pitch events and find corporate sponsors.</p>
+            <div class="tags"><span>Next.js</span><span>Express</span><span>Prisma</span><span>PostgreSQL</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for NeedSponsor">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://shahriarneedsponsor.vercel.app/" target="_blank" rel="noopener">Visit site <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a href="https://github.com/RakibShahriar/NeedSponsor" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+          <template>
+
+            <h4>Project overview</h4><p>Club organizers need a way to share opportunities and track responses. Sponsors need enough context to decide which events to support.</p>
+            <h4>My contribution</h4><p>I modeled club and sponsor roles in PostgreSQL with Prisma, built separate dashboards and connected them through authenticated REST endpoints so each side can follow a proposal’s status.</p>
+          </template>
+        </article>
+
+        <article class="project" id="mymoney" data-category="Mobile">
+          <div class="art">
+            <div class="money">
+              <div><img loading="lazy" src="assets/mymoney-0.png" alt="Add a transaction in MyMoney"></div>
+              <div><img loading="lazy" src="assets/mymoney-1.png" alt="Monthly MyMoney summary"></div>
+            </div>
+          </div>
+          <div class="info">
+            <h3>MyMoney</h3>
+            <p>An offline budget tracker for expenses, account balances and monthly spending trends.</p>
+            <div class="tags"><span>React Native</span><span>Expo</span><span>SQLite</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for MyMoney">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://play.google.com/store/apps/details?id=com.goldenliningsolution.mymoney" target="_blank" rel="noopener">Google Play <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a href="https://github.com/RakibShahriar/MyMoney" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+          <template>
+
+            <h4>Project overview</h4><p>Users can log income and expenses, switch between accounts and see how their spending compares with a monthly budget, even without a connection.</p>
+            <h4>My contribution</h4><p>I used local SQLite storage for transaction records and built charts for spending categories and cash flow. Filters and search let users trace a total back to individual purchases.</p>
+          </template>
+        </article>
+
+        <article class="project" id="softpaper" data-category="Mobile">
+          <div class="art">
+            <img loading="lazy" class="paper" src="assets/softpaper-0.png" alt="SoftPaper notes list and text editor">
+          </div>
+          <div class="info">
+            <h3>SoftPaper</h3>
+            <p>A lightweight Android notebook with automatic saving, search and pinned notes.</p>
+            <div class="tags"><span>React Native</span><span>Expo</span><span>SQLite</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for SoftPaper">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://play.google.com/store/apps/details?id=com.softpaper.app" target="_blank" rel="noopener">Google Play <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+              <a href="https://github.com/RakibShahriar/SoftPaper" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-github"/></svg></a>
+            </div>
+          </div>
+          <template>
+            <img loading="lazy" src="assets/softpaper-1.png" alt="SoftPaper text and handwriting modes">
+            <h4>Project overview</h4><p>The app opens straight into the notes list. Pinned notes stay at the top, and users can search by title or by the words inside a note.</p>
+            <h4>My contribution</h4><p>I implemented local editing with SQLite, automatic saves while typing and soft deletion. The editor tracks word and character counts as the note changes.</p>
+          </template>
+        </article>
+
+        <article class="project" id="robotics" data-category="Robotics">
+          <div class="art">
+            <img loading="lazy" class="robot" src="assets/duburi.jpg" alt="BRACU Duburi underwater vehicle beside a test pool"><a class="credit" href="https://bracuduburi.com/" target="_blank" rel="noopener">Photo · BRACU Duburi ↗</a>
+          </div>
+          <div class="info">
+            <h3>Duburi &amp; Nabik</h3>
+            <p>I worked on Duburi’s underwater vehicle as a junior member of the Sensor and Circuit team and helped calibrate sensors on Nabik’s surface vehicle.</p>
+            <div class="tags"><span>Sensors</span><span>Circuits</span><span>Marine robotics</span></div>
+            <div class="links">
+              <button class="study" aria-haspopup="dialog" aria-label="View case study for Duburi &amp; Nabik">View case study <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+              <a href="https://bracuduburi.com/" target="_blank" rel="noopener">Meet the team <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+            </div>
+          </div>
+          <template>
+
+            <h4>Duburi · Autonomous underwater vehicle</h4>
+            <p>I joined Team Duburi as a junior member of the Sensor and Circuit team. I gained hands-on experience with the vehicle’s sensors and circuits and also assisted the Mechanical team.</p>
+            <h4>Nabik · Autonomous surface vehicle</h4>
+            <p>On Nabik, I helped senior team members calibrate sensor feedback and motor actuators for navigation and telemetry.</p>
+          </template>
+        </article>
+
+      </div>
+    </section>
+    <section id="experience" class="wrap block split">
+      <div><p class="label">Career</p><h2>Experience</h2></div>
+      <div class="timeline">
+        <article>
+          <span>Oct 2026 – Present</span>
+          <h3>Software Architect</h3>
+          <strong><a href="https://www.expotl.com/" target="_blank" rel="noopener">Expo Technologies <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></strong>
+          <p>I design internal applications and guide the team from requirements through deployment.</p>
+        </article>
+        <article>
+          <span>Sep 2026 – Present</span>
+          <h3>Research Assistant</h3>
+          <strong>Daffodil International University</strong>
+          <p>I study how vision-language models plan tasks, evaluate their surroundings and adapt when conditions change.</p>
+        </article>
+        <article>
+          <span>Apr 2026 – Present</span>
+          <h3>React Native Developer</h3>
+          <strong><a href="https://lab.goldenliningsolution.com/" target="_blank" rel="noopener">Golden Lining Solution <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></strong>
+          <p>I build mobile interfaces, integrate APIs and maintain Android apps published on Google Play.</p>
+        </article>
+        <article>
+          <span>Aug 2025 – Apr 2026</span>
+          <h3>Web Developer &amp; Software Consultant</h3>
+          <strong>Controlroom, LatimBD &amp; PixelCoreSolutions</strong>
+          <p>I built web applications for clients in Australia and Bangladesh and advised teams on delivery workflows.</p>
+        </article>
+        <article>
+          <span>Jun 2025 – Jul 2025</span>
+          <h3>E-commerce Frontend Developer</h3>
+          <strong>RichandCream</strong>
+          <p>I redesigned storefront navigation and built responsive interfaces for managing products and inventory.</p>
+        </article>
+        <article>
+          <span>Oct 2024 – Jun 2025</span>
+          <h3>Junior Developer</h3>
+          <strong>Bdlatim</strong>
+          <p>I maintained inventory and updated product listings for a multi-vendor marketplace.</p>
+        </article>
+        <article>
+          <span>Sep 2023 – Present</span>
+          <h3>Assistant Director</h3>
+          <strong>BRAC University Robotics Club</strong>
+          <p>I lead workshops, mentor junior members and coordinate teams for robotics competitions.</p>
+        </article>
       </div>
     </section>
 
-    <!-- Certifications & Academic Record Section -->
-    <section class="section cert-section" id="certifications">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-badge">VERIFIED CREDENTIALS</div>
-          <h2 class="section-title">Certifications & Academic Record</h2>
-          <p class="section-intro">
-            Professional certifications and academic honors verified from my official CV.
-          </p>
-        </div>
+    <section id="services" class="wrap block">
+      <p class="label">Services</p>
+      <h2>What I can build for you</h2>
+      <div class="service-grid">
+        <article><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg><h3>Full-stack web development</h3><p>Customer portals, dashboards and APIs built with Next.js, React and Node.js.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><h3>Mobile applications</h3><p>Flutter and React Native apps with offline storage, synchronization and release support.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#i-ai"/></svg><h3>AI applications</h3><p>Image generation, visual checks and custom tools that fit your team’s workflow.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg><h3>Software architecture</h3><p>System design, database models and an implementation plan for your engineering team.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#i-cart"/></svg><h3>E-commerce</h3><p>Storefronts, checkout flows and inventory tools for shoppers and sellers.</p></article>
+        <article><svg class="icon" aria-hidden="true"><use href="#i-map"/></svg><h3>Mapping &amp; GIS</h3><p>Interactive maps, location search and land measurement tools built with Leaflet.</p></article>
+      </div>
+      <a class="btn primary" href="mailto:rakibshahriar04@gmail.com?subject=Project%20inquiry">Discuss your project <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+    </section>
 
-        <div class="cert-grid">
-          <!-- Cert 1: IBM Full-Stack -->
-          <div class="cert-card glass-card">
-            <div class="cert-header">
-              <span class="cert-badge ibm">IBM CERTIFIED</span>
-              <span class="cert-issuer">IBM</span>
-            </div>
-            <h3 class="cert-title">Full-Stack Web Developer Certification</h3>
-            <p class="cert-desc">Comprehensive certification covering full-stack software development methodologies, cloud deployment pipelines, and modern web frameworks.</p>
-          </div>
+    <section id="skills" class="wrap block split">
+      <div><p class="label">Skills</p><h2>Technical expertise</h2></div>
+      <dl>
+        <div><dt>Web &amp; mobile</dt><dd>React, Next.js, Flutter, React Native, Expo, Tailwind CSS, HTML, CSS</dd></div>
+        <div><dt>Languages</dt><dd>TypeScript, JavaScript, Dart, Python, C, C++, SQL</dd></div>
+        <div><dt>Backend &amp; data</dt><dd>Node.js, Express, PostgreSQL, MongoDB, SQLite, Firebase, Prisma, Drizzle ORM</dd></div>
+        <div><dt>AI &amp; mapping</dt><dd>Vision-language models, Cloudflare Workers AI, FLUX.2, Leaflet, Esri imagery</dd></div>
+        <div><dt>Testing &amp; delivery</dt><dd>Vitest, Playwright, Flutter widget tests, Git, GitHub Actions, Vercel</dd></div>
+        <div><dt>Embedded systems</dt><dd>Arduino, C++ firmware, sensor integration, actuator calibration</dd></div>
+      </dl>
+    </section>
 
-          <!-- Cert 2: Arena Web Security -->
-          <div class="cert-card glass-card">
-            <div class="cert-header">
-              <span class="cert-badge security">SECURITY CREDENTIAL</span>
-              <span class="cert-issuer">Arena Web Security</span>
-            </div>
-            <h3 class="cert-title">Cyber Security & Ethical Hacking</h3>
-            <p class="cert-desc">Batch-56 Delta credential covering vulnerability assessment, penetration testing techniques, and SQL Injection (SQLi) mitigation & prevention.</p>
-          </div>
-
-          <!-- Cert 3: DataCamp -->
-          <div class="cert-card glass-card">
-            <div class="cert-header">
-              <span class="cert-badge datacamp">DATACAMP • JULY 2026</span>
-              <span class="cert-issuer">DataCamp</span>
-            </div>
-            <h3 class="cert-title">Data Science & Python Certifications</h3>
-            <div class="cert-sublist">
-              <span class="cert-subitem">✓ Introduction to Data Science in Python</span>
-              <span class="cert-subitem">✓ Exploratory Data Analysis in Python</span>
-              <span class="cert-subitem">✓ Introduction to Statistics in Python</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Academic Record Box -->
-        <div class="academic-card glass-card margin-top-30">
-          <div class="academic-header">
-            <div class="academic-main">
-              <span class="edu-badge">HIGHER EDUCATION</span>
-              <h3 class="academic-title">Bachelor of Science in Computer Science</h3>
-              <p class="academic-univ">BRAC University — <span>2023 – Present (Senior Year)</span></p>
-            </div>
-
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="coursework-wrapper">
-            <h4 class="coursework-title">Completed University Coursework</h4>
-            <div class="coursework-categories">
-              <div class="coursework-cat">
-                <strong>Core CS & Software Engineering:</strong>
-                <span>Programming Language I & II, Data Structures, Algorithms, Software Engineering, System Analysis & Design, Database Systems, Operating Systems, Computer Architecture, Data Communications.</span>
-              </div>
-              <div class="coursework-cat">
-                <strong>Specialized & Applied CS:</strong>
-                <span>Artificial Intelligence, Computer Graphics, Automata & Computability, Numerical Methods.</span>
-              </div>
-              <div class="coursework-cat">
-                <strong>Hardware & Systems:</strong>
-                <span>Circuits & Electronics, Electronic Devices & Circuits, Digital Logic Design.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="divider"></div>
-
-          <div class="prior-academic">
-            <h4 class="coursework-title">Prior Academic Achievements</h4>
-            <div class="prior-grid">
-              <div class="prior-item">
-                <span class="prior-degree">HSC (2022)</span>
-                <span class="prior-grade">A+ (Golden)</span>
-              </div>
-              <div class="prior-item">
-                <span class="prior-degree">SSC (2020)</span>
-                <span class="prior-grade">A+ (Golden)</span>
-              </div>
-              <div class="prior-item">
-                <span class="prior-degree">JSC (2017)</span>
-                <span class="prior-grade">A+</span>
-              </div>
-              <div class="prior-item">
-                <span class="prior-degree">PSC (2014)</span>
-                <span class="prior-grade">A+ (Talent Pool)</span>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section id="about" class="wrap block split">
+      <div><p class="label">Background</p><h2>About me</h2></div>
+      <div>
+        <p>I’m Rakib, a software architect and computer science senior based in Dhaka. At Expo Technologies, I turn the way a team works into tools they can use every day.</p>
+        <p>I’m especially interested in what happens when conditions change. For Tadris, that meant making sure a lost connection wouldn’t cost a student an exam. In my research with Professor Imran Mahmud at Daffodil International University, I study how vision-language models adapt their plans to new information.</p>
+        <p>I mentor students at the BRAC University Robotics Club. On Team Duburi, I got hands-on experience with sensors and circuits as a junior member and also helped the Mechanical team.</p>
+        <a class="btn" href="assets/Rakib-Shahriar-CV.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-dl"/></svg> Download CV</a>
       </div>
     </section>
 
-    <!-- Technical Skills Section -->
-    <section class="section skills-section" id="skills">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-badge">TECHNICAL SKILLS</div>
-          <h2 class="section-title">Languages, Frameworks & Hardware</h2>
-        </div>
-
-        <div class="skills-grid">
-          <!-- Languages Category -->
-          <div class="skill-card glass-card">
-            <div class="card-icon web-icon">💻</div>
-            <h3 class="card-title">Languages</h3>
-            <p class="card-desc">Core programming languages for web, systems, database queries, and mobile engineering.</p>
-            <div class="badge-group">
-              <span class="skill-badge">JavaScript (ES6+)</span>
-              <span class="skill-badge">TypeScript</span>
-              <span class="skill-badge">Python</span>
-              <span class="skill-badge">C / C++</span>
-              <span class="skill-badge">SQL (PostgreSQL, MariaDB, MySQL)</span>
-              <span class="skill-badge">HTML5</span>
-              <span class="skill-badge">CSS3</span>
-            </div>
-          </div>
-
-          <!-- Frameworks & Libraries Category -->
-          <div class="skill-card glass-card">
-            <div class="card-icon hw-icon">⚡</div>
-            <h3 class="card-title">Frameworks & Libraries</h3>
-            <p class="card-desc">Modern web application frameworks and cross-platform mobile development platforms.</p>
-            <div class="badge-group">
-              <span class="skill-badge hw">React.js</span>
-              <span class="skill-badge hw">Next.js</span>
-              <span class="skill-badge hw">Tailwind CSS</span>
-              <span class="skill-badge hw">GIS & Leaflet</span>
-              <span class="skill-badge hw">Vite</span>
-              <span class="skill-badge hw">React Native</span>
-              <span class="skill-badge hw">Node.js</span>
-              <span class="skill-badge hw">Express.js</span>
-              <span class="skill-badge hw">Expo</span>
-            </div>
-          </div>
-
-          <!-- Databases, ORMs & Security Category -->
-          <div class="skill-card glass-card">
-            <div class="card-icon cms-icon">🗄️</div>
-            <h3 class="card-title">Databases, ORMs & Security</h3>
-            <p class="card-desc">Database profiling, relational indexing, ORM abstraction, and web security vulnerability assessments.</p>
-            <div class="badge-group">
-              <span class="skill-badge cms">PostgreSQL</span>
-              <span class="skill-badge cms">MongoDB</span>
-              <span class="skill-badge cms">MariaDB</span>
-              <span class="skill-badge cms">SQLite</span>
-              <span class="skill-badge cms">Prisma ORM</span>
-              <span class="skill-badge cms">Database Profiling & Indexing</span>
-              <span class="skill-badge cms">SQLi Mitigation & Prevention</span>
-              <span class="skill-badge cms">Vulnerability Assessment</span>
-              <span class="skill-badge cms">Penetration Testing</span>
-            </div>
-          </div>
-
-          <!-- Hardware, IoT & Workflow Category -->
-          <div class="skill-card glass-card">
-            <div class="card-icon tool-icon">🛠️</div>
-            <h3 class="card-title">Hardware, IoT & Workflow</h3>
-            <p class="card-desc">Microcontroller firmware, circuit design, sensor arrays, REST APIs, and Agile development tools.</p>
-            <div class="badge-group">
-              <span class="skill-badge tool">Arduino Integration</span>
-              <span class="skill-badge tool">Sensor Arrays & Actuators</span>
-              <span class="skill-badge tool">Circuit Design</span>
-              <span class="skill-badge tool">Embedded Firmware (C++)</span>
-              <span class="skill-badge tool">Git / GitHub</span>
-              <span class="skill-badge tool">VS Code</span>
-              <span class="skill-badge tool">PyCharm</span>
-              <span class="skill-badge tool">Postman</span>
-              <span class="skill-badge tool">Agile Workflow</span>
-            </div>
-          </div>
-        </div>
+    <section id="certifications" class="wrap block split">
+      <div><p class="label">Credentials</p><h2>Education &amp; certifications</h2></div>
+      <div>
+        <h3>B.Sc. in Computer Science</h3>
+        <p>BRAC University · 2023 – Present</p>
+        <details>
+          <summary>Coursework and academic record</summary>
+          <p>Data structures, algorithms, databases, operating systems, networks, AI, computer graphics, microprocessors and embedded systems.</p>
+          <p>HSC (2022) and SSC (2020) · Golden A+<br>JSC (2017) · A+<br>PSC (2014) · A+ and Talent Pool scholarship</p>
+        </details>
+        <dl>
+          <div><dt>IBM</dt><dd>Full-Stack Web Developer</dd></div>
+          <div><dt>Arena Web Security</dt><dd>Cyber Security &amp; Ethical Hacking · Batch 56</dd></div>
+          <div><dt>DataCamp</dt><dd>Introduction to Data Science in Python, Exploratory Data Analysis in Python and Introduction to Statistics in Python</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Featured Projects Section -->
-    <section class="section projects-section" id="projects">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-badge">SOFTWARE & TECHNICAL PROJECTS</div>
-          <h2 class="section-title">Featured Projects</h2>
-          <p class="section-intro">
-            Demonstrated engineering achievements across full-stack web platforms, mobile apps, and autonomous robotics.
-          </p>
+    <section id="contact">
+      <div class="wrap block">
+        <p class="label">Contact</p>
+        <h2>Let’s work together<span>.</span></h2>
+        <p>Have a role in mind or a project to discuss? Send me a few details.</p>
+        <div class="actions">
+          <a href="mailto:rakibshahriar04@gmail.com" class="btn primary">rakibshahriar04@gmail.com <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <button class="btn" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg> <span aria-live="polite">Copy email</span></button>
         </div>
-
-        <div class="projects-list">
-          <!-- Project 1: BhumiOffice -->
-          <div class="project-card glass-card">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-type">GEOSPATIAL & SATELLITE WEB PLATFORM</span>
-                <h3 class="project-title">BhumiOffice</h3>
-                <p class="project-tagline">High-Resolution Satellite Land Mapping & Area Measurement Platform for Bangladesh</p>
-              </div>
-              <div class="project-tech-tags">
-                <span class="tech-tag">React.js</span>
-                <span class="tech-tag">Vite</span>
-                <span class="tech-tag">GIS / Leaflet</span>
-                <span class="tech-tag">Esri Imagery</span>
-                <span class="tech-tag">Framer Motion</span>
-                <span class="tech-tag">PWA</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <ul class="project-bullet-list">
-                <li>Architected an interactive geospatial web application combining high-resolution satellite imagery (Esri World Imagery & Maxar) with localized land information workflows for Bangladesh.</li>
-                <li>Implemented dynamic polygon boundary mapping tools enabling users to plot coordinate points, measure land perimeters, and calculate exact land areas converted across traditional units (Shotok, Katha, Bigha, Acre, and Sq Ft).</li>
-                <li>Integrated Khatian & Dag number search discovery, comprehensive land documentation guides, inheritance knowledgebases, and dual Dark/Light mode theme persistence.</li>
-                <li>Optimized performance via route-based dynamic code splitting, custom hook abstractions, and responsive PWA architecture for fluid cross-device usage.</li>
-              </ul>
-              <div class="project-actions">
-                <a href="https://bhumi-office.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                  <span>Live Website</span>
-                </a>
-                <a href="https://github.com/RakibShahriar" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GitHub Repository</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 2: Amazon E-Commerce Platform -->
-          <div class="project-card glass-card">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-type">FULL-STACK E-COMMERCE PLATFORM</span>
-                <h3 class="project-title">Amazon E-Commerce Platform (SOA)</h3>
-                <p class="project-tagline">High-Performance Multi-Department Retail Storefront with Cart, Dynamic Filters & Admin CMS</p>
-              </div>
-              <div class="project-tech-tags">
-                <span class="tech-tag">React.js</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Context API</span>
-                <span class="tech-tag">Lucide Icons</span>
-                <span class="tech-tag">REST APIs</span>
-                <span class="tech-tag">Admin CMS</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <ul class="project-bullet-list">
-                <li>Architected an interactive, full-featured Amazon-inspired retail platform featuring responsive multi-department catalogs, promotional carousels, and persistent shopping cart states.</li>
-                <li>Implemented multi-tier faceted filtering, real-time query searching, star-rating breakdowns, Prime-eligible toggles, and dynamic pricing calculations.</li>
-                <li>Developed an integrated Admin Management Portal with full CRUD controls to create, modify, and publish product listings, badges (Best Seller, Prime), and inventory levels.</li>
-                <li>Designed interactive modal workflows for location-based delivery hub selection, zip code routing, and simulated checkout experiences.</li>
-              </ul>
-              <div class="project-actions">
-                <a href="https://ecommerce-amazon-one.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                  <span>Live Website</span>
-                </a>
-                <a href="https://github.com/RakibShahriar" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GitHub Repository</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 3: NeedSponsor -->
-          <div class="project-card glass-card">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-type">FULL-STACK WEB PLATFORM</span>
-                <h3 class="project-title">NeedSponsor</h3>
-                <p class="project-tagline">B2B & Community Sponsorship Procurement Platform for University Organizations</p>
-              </div>
-              <div class="project-tech-tags">
-                <span class="tech-tag">MERN Stack</span>
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">Prisma ORM</span>
-                <span class="tech-tag">PostgreSQL</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <ul class="project-bullet-list">
-                <li>Architected a comprehensive B2B/Community sponsorship web platform enabling university clubs to secure corporate sponsorships.</li>
-                <li>Designed an entity-relationship database architecture utilizing Prisma ORM with PostgreSQL, structuring multi-role workflows for organizational admins and sponsors.</li>
-                <li>Implemented secure user authentication, responsive analytical dashboards, and RESTful endpoints for real-time status tracking.</li>
-              </ul>
-              <div class="project-actions">
-                <a href="https://shahriarneedsponsor.vercel.app/" target="_blank" rel="noopener" class="btn btn-primary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
-                  <span>Live Website</span>
-                </a>
-                <a href="https://github.com/RakibShahriar" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  <span>GitHub Repository</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 4: MyMoney Mobile Application -->
-          <div class="project-card glass-card">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-type">MOBILE APP</span>
-                <h3 class="project-title">MyMoney Mobile Application</h3>
-                <p class="project-tagline">Cross-Platform Personal Finance & Expenditure Analytics App</p>
-              </div>
-              <div class="project-tech-tags">
-                <span class="tech-tag">React Native</span>
-                <span class="tech-tag">SQLite</span>
-                <span class="tech-tag">Expo</span>
-                <span class="tech-tag">Offline Persistence</span>
-                <span class="tech-tag">Data Visualization</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <ul class="project-bullet-list">
-                <li>Built a full-featured cross-platform personal finance mobile app designed for tracking daily expense logs and budget categories.</li>
-                <li>Configured secure local storage paradigms for offline persistence and created clean visual data representations for historical expenditure analysis.</li>
-              </ul>
-              <div class="project-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.goldenliningsolution.mymoney" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.372 2.372 0 0 1-.61-1.602V3.416c0-.616.22-1.205.609-1.602zM15.206 13.414l2.553 2.553-11.834 6.786 9.281-9.339zm0-2.828L5.925 1.247l11.834 6.786-2.553 2.553zm1.414 1.414l3.195 1.832c.78.447.78 1.173 0 1.62l-3.195 1.832-2.28-2.284 2.28-2.284z"/></svg>
-                  <span>Google Play Store</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 5: SoftPaper Mobile App -->
-          <div class="project-card glass-card">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-type">MOBILE APP</span>
-                <h3 class="project-title">SoftPaper Mobile App</h3>
-                <p class="project-tagline">Lightweight Virtual Notepad Application</p>
-              </div>
-              <div class="project-tech-tags">
-                <span class="tech-tag">React Native</span>
-                <span class="tech-tag">SQLite</span>
-                <span class="tech-tag">Expo</span>
-                <span class="tech-tag">Rapid Text Processing</span>
-                <span class="tech-tag">Gesture Navigation</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <ul class="project-bullet-list">
-                <li>Engineered a lightweight virtual notepad application focused on rapid text processing, intuitive gesture navigation, and local data caching.</li>
-              </ul>
-              <div class="project-actions">
-                <a href="https://play.google.com/store/apps/details?id=com.softpaper.app" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-                  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.609 1.814L13.792 12 3.61 22.186a2.372 2.372 0 0 1-.61-1.602V3.416c0-.616.22-1.205.609-1.602zM15.206 13.414l2.553 2.553-11.834 6.786 9.281-9.339zm0-2.828L5.925 1.247l11.834 6.786-2.553 2.553zm1.414 1.414l3.195 1.832c.78.447.78 1.173 0 1.62l-3.195 1.832-2.28-2.284 2.28-2.284z"/></svg>
-                  <span>Google Play Store</span>
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <!-- Project 6: Autonomous Marine Robotics -->
-          <div class="project-card glass-card">
-            <div class="project-header">
-              <div class="project-title-group">
-                <span class="project-type">ROBOTICS & EMBEDDED C++</span>
-                <h3 class="project-title">Autonomous Marine Robotics (Duburi & Nabik)</h3>
-                <p class="project-tagline">Underwater Submarine Bot & Autonomous Surface Water Vehicle</p>
-              </div>
-              <div class="project-tech-tags">
-                <span class="tech-tag">C++</span>
-                <span class="tech-tag">Arduino IDE</span>
-                <span class="tech-tag">Sensors & Actuators</span>
-                <span class="tech-tag">Computer Vision</span>
-              </div>
-            </div>
-            <div class="project-body">
-              <ul class="project-bullet-list">
-                <li>Served as a junior team member assisting senior engineers with embedded C++ firmware integration for the Sensor & Electronics Department of an underwater submarine bot (Duburi).</li>
-                <li>Assisted senior developers in calibrating sensor feedback loops and motor actuators to stabilize real-time telemetry and navigation for surface water vehicles (Nabik).</li>
-              </ul>
-            </div>
-          </div>
+        <div class="contact-links">
+          <a href="tel:+8801798067804">+880 1798-067804</a>
+          <a href="https://www.linkedin.com/in/rakib-shahriar-7b8b96287/" target="_blank" rel="noopener">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
+          <a href="https://github.com/RakibShahriar" target="_blank" rel="noopener">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
         </div>
       </div>
     </section>
-
-    <!-- Work Experience Section -->
-    <section class="section experience-section" id="experience">
-      <div class="container">
-        <div class="section-header">
-          <div class="section-badge">CAREER HISTORY</div>
-          <h2 class="section-title">Professional Work Experience</h2>
-          <p class="section-intro">
-            Professional track record in advanced AI research, mobile app engineering, commercial web software consulting, e-commerce development, and robotics club leadership.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <!-- Role 1: Research Assistant -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div class="role-meta">
-                <span class="role-badge ai">AI & SOFTWARE ENGINEERING RESEARCH</span>
-                <h3 class="role-title">Research Assistant</h3>
-                <span class="role-org">Daffodil International University | <span class="timeframe">September 2026 – Present</span></span>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Conduct advanced AI and software engineering research under <strong>Professor Imran Mahmud</strong>, Head of the Department of Software Engineering.</li>
-              <li>Conducting active research on <strong>Vision-Language Models (VLMs)</strong>: <em>Adaptive Multimodal Anticipatory Planning with Vision-Language Models for Task Distribution and Generalized State Evaluation in Dynamic Environments</em>.</li>
-              <li>Perform technical evaluations, multimodal data analysis, and empirical benchmarking for adaptive AI architectures.</li>
-            </ul>
-          </div>
-
-          <!-- Role 2: React Native Developer -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div class="role-meta">
-                <span class="role-badge">MOBILE APP DEVELOPMENT</span>
-                <h3 class="role-title">React Native Developer</h3>
-                <span class="role-org">Goldlining Solutions | <span class="timeframe">April 2026 – Present</span></span>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Architect, develop, and maintain responsive cross-platform mobile applications deployed on the Google Play Store utilizing React Native and Expo.</li>
-              <li>Engineer seamless state management workflows and UI component libraries, ensuring optimal device compatibility across diverse Android configurations.</li>
-              <li>Collaborate closely with cross-functional development teams on API integration and deployment pipelines (Live project: <a href="https://lab.goldenliningsolution.com" target="_blank" rel="noopener" class="link-inline">lab.goldenliningsolution.com</a>).</li>
-            </ul>
-          </div>
-
-          <!-- Role 3: Web Developer & Software Consultant -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div class="role-meta">
-                <span class="role-badge">WEB SOFTWARE CONSULTING</span>
-                <h3 class="role-title">Web Developer & Software Consultant</h3>
-                <span class="role-org">Controlroom / LatimBD / PixelCoreSolutions | <span class="timeframe">August 2025 – April 2026</span></span>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Engineered scalable, multi-page web applications for commercial clients across international markets (Australia) and local enterprises.</li>
-              <li>Programmed custom core functional modules and application layouts, ensuring cross-browser performance and strict alignment with modern SEO standards.</li>
-              <li>Delivered end-to-end technical consultation for digital business models, optimizing multi-vendor software components and delivery logistics workflows.</li>
-            </ul>
-          </div>
-
-          <!-- Role 4: E-commerce Frontend Developer -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div class="role-meta">
-                <span class="role-badge">E-COMMERCE</span>
-                <h3 class="role-title">E-commerce Frontend Developer</h3>
-                <span class="role-org">RichandCream | <span class="timeframe">June 2025 – July 2025</span></span>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Designed and optimized web storefront architectures, increasing user engagement through refined navigation structures and responsive design.</li>
-              <li>Engineered custom frontend data layouts to streamline product inventory categorization and real-time tracking interfaces.</li>
-            </ul>
-          </div>
-
-          <!-- Role 5: Assistant Director, BRAC University Robotics Club -->
-          <div class="timeline-item glass-card">
-            <div class="timeline-header">
-              <div class="role-meta">
-                <span class="role-badge hw">LEADERSHIP & ROBOTICS</span>
-                <h3 class="role-title">Assistant Director</h3>
-                <span class="role-org">BRAC University Robotics Club | <span class="timeframe">September 2023 – Present</span></span>
-              </div>
-            </div>
-            <ul class="role-bullets">
-              <li>Lead administrative coordination, organize technical workshops, and direct team strategies for national robotics competitions.</li>
-              <li>Mentor junior members on hardware-software integration, circuit design basics, and micro-controller programming.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Footer Section -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-card glass-card">
-          <div class="contact-header">
-            <span class="section-badge">GET IN TOUCH</span>
-            <h2 class="contact-title">Let's Build Something Impactful</h2>
-            <p class="contact-desc">
-              Whether you are looking for a Full-Stack Engineer, React Native Developer, or Embedded Systems collaborator, I'm ready to bring technical solutions to your team.
-            </p>
-          </div>
-
-          <div class="contact-info-grid">
-            <a href="mailto:rakibshahriar04@gmail.com" class="contact-info-item">
-              <div class="contact-icon">✉️</div>
-              <div class="contact-details">
-                <span class="contact-label">EMAIL</span>
-                <span class="contact-value">rakibshahriar04@gmail.com</span>
-              </div>
-            </a>
-
-            <a href="tel:+8801798067804" class="contact-info-item">
-              <div class="contact-icon">📞</div>
-              <div class="contact-details">
-                <span class="contact-label">PHONE</span>
-                <span class="contact-value">+880 1798-067804</span>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/rakib-shahriar-7b8b96287/" target="_blank" rel="noopener" class="contact-info-item">
-              <div class="contact-icon">👔</div>
-              <div class="contact-details">
-                <span class="contact-label">LINKEDIN</span>
-                <span class="contact-value">linkedin.com/in/rakib-shahriar</span>
-              </div>
-            </a>
-
-            <a href="https://github.com/RakibShahriar" target="_blank" rel="noopener" class="contact-info-item">
-              <div class="contact-icon">💻</div>
-              <div class="contact-details">
-                <span class="contact-label">GITHUB</span>
-                <span class="contact-value">github.com/RakibShahriar</span>
-              </div>
-            </a>
-
-
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Floating Footer Progress Bar & Controls -->
-    <footer class="footer">
-      <div class="container footer-content">
-        <div class="footer-stats">
-          <span class="stat-text">Frame: <strong id="frameCounter">001 / 300</strong></span>
-          <span class="stat-text">Scroll: <strong id="progressPercent">0%</strong></span>
-          <span class="stat-text">FPS: <strong id="fpsCounter">60</strong></span>
-        </div>
-        <div class="footer-copyright">
-          <span>© 2026 Rakib Shahriar — Software Engineer</span>
-        </div>
-      </div>
-      <div class="progress-bar-container">
-        <div class="progress-bar-fill" id="progressBarFill"></div>
-      </div>
-    </footer>
   </main>
+  <footer class="wrap"><span>© 2026 Rakib Shahriar</span><a href="#hero">Back to top <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+  <a class="top" hidden href="#hero" aria-label="Back to top"><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a>
 
-  <!-- Floating Scroll To Top Button (Covers bottom corner watermark) -->
-  <button id="scrollTopBtn" class="scroll-top-btn" title="Back to Top">
-    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 15l-6-6-6 6"/></svg>
-    <span>Top</span>
-  </button>
-
-  <script src="script.js"></script>
+  <dialog aria-labelledby="study-title">
+    <form method="dialog">
+      <p class="label">Case study</p>
+      <button aria-label="Close case study" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </form>
+    <h3 id="study-title"></h3>
+    <div id="study-content"></div>
+  </dialog>
 </body>
 </html>
